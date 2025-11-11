@@ -1,0 +1,3 @@
+login tests:
+    npm run login:prod
+    npm run login:dev
