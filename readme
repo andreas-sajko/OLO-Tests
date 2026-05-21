@@ -1,3 +1,19 @@
-login tests:
-    npm run login:prod
-    npm run login:dev
+OLO E2E Test Suite
+===================
+Cucumber + Serenity/JS + WebdriverIO end-to-end tests for the OLO restaurant ordering platform.
+
+Available commands:
+
+  # Login tests
+  npm run login:dev       # dev environment
+  npm run login:prod      # production environment
+
+  # Pickup order tests
+  npm run orderPickup:dev     # dev environment
+  npm run orderPickup:prod    # production environment
+
+  # Talk to Dickeys form tests
+  npm run formTalkToDickeys:dev   # dev environment
+
+  # Full pipeline (clean → run → report)
+  npm run serenity    

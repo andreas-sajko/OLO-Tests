@@ -24,7 +24,9 @@
         "noFallthroughCasesInSwitch": true
     },
     "include": [
-        "test",
+        "serenity",
+        "features",
+        "env.ts",
         "wdio.conf.ts"
     ]
 }

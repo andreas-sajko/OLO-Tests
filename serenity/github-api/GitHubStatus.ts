@@ -1,24 +1,26 @@
-import { Ensure, equals } from '@serenity-js/assertions'
-import { Task } from '@serenity-js/core'
-import { GetRequest, LastResponse, Send } from '@serenity-js/rest'
+import { Ensure, equals } from '@serenity-js/assertions';
+import { Task } from '@serenity-js/core';
+import { GetRequest, LastResponse, Send } from '@serenity-js/rest';
 
 /**
  * Learn more about API testing with Serenity/JS
  *  https://serenity-js.org/handbook/api-testing/
  */
 export class GitHubStatus {
-    static #baseApiUrl = 'https://www.githubstatus.com/api/v2/'
-    static #statusJson = this.#baseApiUrl + 'status.json'
+  static #baseApiUrl = 'https://www.githubstatus.com/api/v2/';
 
-    static ensureAllSystemsOperational = () =>
-        Task.where(`#actor ensures all GitHub systems are operational`,
-            Send.a(GetRequest.to(this.#statusJson)),
-            Ensure.that(LastResponse.status(), equals(200)),
-            Ensure.that(
-                LastResponse.body<StatusResponse>().status.description.describedAs('GitHub Status'),
-                equals('All Systems Operational')
-            ),
-        )
+  static #statusJson = `${this.#baseApiUrl}status.json`;
+
+  static ensureAllSystemsOperational = () =>
+    Task.where(
+      `#actor ensures all GitHub systems are operational`,
+      Send.a(GetRequest.to(this.#statusJson)),
+      Ensure.that(LastResponse.status(), equals(200)),
+      Ensure.that(
+        LastResponse.body<StatusResponse>().status.description.describedAs('GitHub Status'),
+        equals('All Systems Operational'),
+      ),
+    );
 }
 
 /**
@@ -26,15 +28,15 @@ export class GitHubStatus {
  *  https://www.githubstatus.com/api/v2/summary.json
  */
 interface StatusResponse {
-    page: {
-        id: string
-        name: string
-        url: string
-        time_zone: string
-        updated_at: string
-    }
-    status: {
-        indicator: string
-        description: string
-    }
+  page: {
+    id: string;
+    name: string;
+    url: string;
+    time_zone: string;
+    updated_at: string;
+  };
+  status: {
+    indicator: string;
+    description: string;
+  };
 }
