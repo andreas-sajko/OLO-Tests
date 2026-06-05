@@ -43,8 +43,8 @@ export class MainPage {
 
   static phoneNumberField = PageElement.located(By.id('phone')).describedAs('Phone number field');
 
-  static payment = PageElement.located(By.xpath('//span[contains(., "Credit/Debit Card")]')).describedAs(
-    'Payment header',
+  static payment = PageElement.located(By.css('label[for="payment-credit-card"]')).describedAs(
+    'Credit/Debit Card label',
   );
 
   static zipCodeField = PageElement.located(By.id('zip')).describedAs('Zip code field');

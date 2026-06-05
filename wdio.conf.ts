@@ -55,6 +55,7 @@ export const config: WebdriverIOConfig = {
     {
       browserName: 'chrome',
       'wdio:enableWebDriverBidi': false,
+      ...(process.env.HEADLESS ? { 'goog:chromeOptions': { args: ['--headless'] } } : {}),
     },
   ],
 

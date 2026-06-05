@@ -9,11 +9,21 @@ Available commands:
   npm run login:prod      # production environment
 
   # Pickup order tests
-  npm run orderPickup:dev     # dev environment
-  npm run orderPickup:prod    # production environment
+  npm run orderPickup:dev              # dev environment (headed)
+  npm run orderPickup:dev:headless     # dev environment (headless)
+  npm run orderPickup:prod             # production environment (headed)
+  npm run orderPickup:prod:headless    # production environment (headless)
+
+  # Run by tag (e.g. composed step scenario)
+  npm run orderPickup:dev -- --cucumberOpts.tags "@composed"
 
   # Talk to Dickeys form tests
   npm run formTalkToDickeys:dev   # dev environment
 
   # Full pipeline (clean → run → report)
-  npm run serenity    
+  npm run serenity
+
+  # Lint & format
+  npm run lint       # check for lint/prettier issues
+  npm run lint:fix   # auto-fix lint/prettier issues
+  npm run format     # format all files with prettier
